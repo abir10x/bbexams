@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Bang Exam Care — Master Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0eb;
+    --bg2: #ede8e2;
+    --bg3: #e4ddd6;
+    --card: #faf7f4;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --text: #2c2c2c;
+    --muted: #7a7570;
+    --ssc28: #2563eb;
+    --ssc28bg: rgba(37,99,235,0.09);
+    --ssc27: #059669;
+    --ssc27bg: rgba(5,150,105,0.09);
+    --hsc27: #d97706;
+    --hsc27bg: rgba(217,119,6,0.09);
+    --hsc26: #7c3aed;
+    --hsc26bg: rgba(124,58,237,0.09);
+    --today: #e11d48;
+    --todaybg: rgba(225,29,72,0.07);
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 64px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 20px; height: 20px; fill: white; }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #1a1a1a;
+    line-height: 1.1;
+  }
+  .logo-sub { font-size: 10px; font-weight: 400; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 520px;
+    margin-left: auto;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+  }
+  .search-wrap svg {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    width: 14px; height: 14px; stroke: var(--muted); fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    pointer-events: none;
+  }
+  input[type=search], select {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 13px;
+    padding: 7px 10px;
+    outline: none;
+    transition: border 0.15s;
+  }
+  input[type=search] {
+    padding-left: 32px;
+    width: 100%;
+  }
+  input[type=search]::placeholder { color: var(--muted); }
+  input[type=search]:focus, select:focus { border-color: rgba(244,63,94,0.5); }
+  select { min-width: 130px; cursor: pointer; }
+  select option { background: var(--bg2); color: var(--text); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stat-pill span {
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .stat-pill .dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .section-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .section-count {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 1px 8px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  section { margin-bottom: 36px; }
+
+  /* ── TODAY SECTION ── */
+  #today-section {
+    background: var(--todaybg);
+    border: 1px solid rgba(225,29,72,0.2);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 36px;
+  }
+  #today-section .section-icon { background: rgba(225,29,72,0.12); }
+  #today-section .section-title { color: #be123c; }
+  .today-date-banner {
+    font-size: 12px;
+    color: #be123c;
+    background: rgba(225,29,72,0.08);
+    border: 1px solid rgba(225,29,72,0.15);
+    border-radius: 6px;
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+  .no-today {
+    text-align: center;
+    padding: 28px 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .no-today svg { display: block; margin: 0 auto 10px; opacity: 0.4; }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .exam-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    transition: border-color 0.15s, transform 0.1s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .exam-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+  }
+  .exam-card.ssc28::before { background: var(--ssc28); }
+  .exam-card.ssc27::before { background: var(--ssc27); }
+  .exam-card.hsc27::before { background: var(--hsc27); }
+  .exam-card.hsc26::before { background: var(--hsc26); }
+  .exam-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .batch-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .ssc28 .batch-badge { background: var(--ssc28bg); color: #1d4ed8; border: 1px solid rgba(37,99,235,0.2); }
+  .ssc27 .batch-badge { background: var(--ssc27bg); color: #047857; border: 1px solid rgba(5,150,105,0.2); }
+  .hsc27 .batch-badge { background: var(--hsc27bg); color: #b45309; border: 1px solid rgba(217,119,6,0.2); }
+  .hsc26 .batch-badge { background: var(--hsc26bg); color: #6d28d9; border: 1px solid rgba(124,58,237,0.2); }
+  /* table badge direct class — all batches color coded */
+  .batch-badge.ssc28 { background: var(--ssc28bg); color: #1d4ed8; border: 1px solid rgba(37,99,235,0.2); }
+  .batch-badge.ssc27 { background: var(--ssc27bg); color: #047857; border: 1px solid rgba(5,150,105,0.2); }
+  .batch-badge.hsc27 { background: var(--hsc27bg); color: #b45309; border: 1px solid rgba(217,119,6,0.2); }
+  .batch-badge.hsc26 { background: var(--hsc26bg); color: #6d28d9; border: 1px solid rgba(124,58,237,0.2); }
+
+  .card-date {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .card-subject {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+  .card-exam-no {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-chip {
+    font-size: 11px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 7px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .meta-chip svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+  .card-syllabus {
+    font-size: 12px;
+    color: #6b6560;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .syllabus-toggle {
+    background: none; border: none; cursor: pointer;
+    color: #8a7f78; font-size: 11px; padding: 2px 0;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .syllabus-toggle:hover { color: #4a4540; }
+
+  /* ── TODAY cards ── */
+  #today-section .exam-card {
+    background: #fff8f8;
+    border-color: rgba(225,29,72,0.15);
+  }
+
+  /* ── UPCOMING SECTION ── */
+  #upcoming-section .section-icon { background: rgba(37,99,235,0.1); }
+  #upcoming-section .section-title { color: #1d4ed8; }
+
+  .exam-day-block { margin-bottom: 20px; border-radius: var(--radius); padding: 14px 16px; }
+  .exam-day-block:nth-child(1) { background: rgba(37,99,235,0.06); border: 6px solid rgba(2, 25, 75, 0.15); }
+  .exam-day-block:nth-child(2) { background: rgba(5,150,105,0.06); border: 6px solid rgba(3, 70, 49, 0.15); }
+  .exam-day-block:nth-child(3) { background: rgba(217,119,6,0.06); border: 6px solid rgba(87, 47, 2, 0.15); }
+  .exam-day-block:nth-child(4) { background: rgba(124,58,237,0.06); border: 6px solid rgba(30, 2, 79, 0.15); }
+  .exam-day-block:nth-child(5) { background: rgba(8,145,178,0.06); border: 6px solid rgba(2, 55, 69, 0.15); }
+  .exam-day-label {
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 5px 12px;
+    display: inline-block;
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .exam-day-block:nth-child(1) .exam-day-label { color: #1d4ed8; background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.2); }
+  .exam-day-block:nth-child(2) .exam-day-label { color: #047857; background: rgba(5,150,105,0.1); border: 1px solid rgba(5,150,105,0.2); }
+  .exam-day-block:nth-child(3) .exam-day-label { color: #b45309; background: rgba(217,119,6,0.1); border: 1px solid rgba(217,119,6,0.2); }
+  .exam-day-block:nth-child(4) .exam-day-label { color: #6d28d9; background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); }
+  .exam-day-block:nth-child(5) .exam-day-label { color: #0e7490; background: rgba(8,145,178,0.1); border: 1px solid rgba(8,145,178,0.2); }
+
+  /* ── FUTURE TABLE ── */
+  #future-section .section-icon { background: var(--bg3); }
+  #future-section .section-title { color: var(--text); }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead {
+    background: var(--bg3);
+    position: sticky;
+    top: 0;
+  }
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(0,0,0,0.025); }
+  .td-date { white-space: nowrap; color: var(--muted); font-size: 12px; }
+  .td-subject { color: var(--text); font-weight: 500; }
+  .td-marks { color: var(--muted); white-space: nowrap; font-size: 12px; }
+  .td-time { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .empty-state svg { display: block; margin: 0 auto 12px; opacity: 0.3; }
+
+  /* ── DAY LABEL in table ── */
+  .day-name { color: #9c9590; font-size: 10px; display: block; margin-top: 1px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    header { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; }
+    .header-controls { max-width: 100%; order: 2; width: 100%; }
+    main { padding: 16px 12px 48px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .stats-bar { padding: 8px 16px; gap: 12px; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">Big Bang Exam Care</div>
+      <div class="logo-sub">Master Schedule 2026</div>
+    </div>
+  </div>
+  <div class="header-controls">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" id="searchInput" placeholder="বিষয় বা পরীক্ষা খুঁজুন…">
+    </div>
+    <select id="batchFilter">
+      <option value="all">সব ব্যাচ</option>
+      <option value="ssc28">SSC 28</option>
+      <option value="ssc27">SSC 27</option>
+      <option value="hsc27">HSC 27</option>
+      <option value="hsc26">HSC 26</option>
+    </select>
+  </div>
+</header>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stat-pill"><div class="dot" style="background:var(--ssc28)"></div>SSC 28 (Progressive) <span id="cnt28">—</span></div>
+  <div class="stat-pill"><div class="dot" style="background:var(--ssc27)"></div>SSC 27 (Prime) <span id="cnt27">—</span></div>
+  <div class="stat-pill"><div class="dot" style="background:var(--hsc27)"></div>HSC 27 (Prime) <span id="cntHsc">—</span></div>
+  <div class="stat-pill"><div class="dot" style="background:var(--hsc26)"></div>HSC 26 <span id="cntHsc26">—</span></div>
+  <div class="stat-pill" style="margin-left:auto"><span id="totalCnt">—</span> মোট পরীক্ষা</div>
+</div>
+
+<main>
+
+  <!-- TODAY -->
+  <section id="today-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="section-title">আজকের পরীক্ষা</div>
+      <div class="section-count" id="todayCount">0</div>
+    </div>
+    <div class="today-date-banner" id="todayDateBanner">—</div>
+    <div id="todayCards"></div>
+  </section>
+
+  <!-- UPCOMING -->
+  <section id="upcoming-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="section-title">Upcoming 5 Exam Days</div>
+      <div class="section-count" id="upcomingCount">0</div>
+    </div>
+    <div id="upcomingDays"></div>
+  </section>
+
+  <!-- FUTURE -->
+  <section id="future-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </div>
+      <div class="section-title">ভবিষ্যৎ পরীক্ষাসূচি</div>
+      <div class="section-count" id="futureCount">0</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>তারিখ</th>
+            <th>বিষয়</th>
+            <th>ব্যাচ</th>
+            <th>সিলেবাস</th>
+            <th>নম্বর</th>
+            <th>সময়</th>
+          </tr>
+        </thead>
+        <tbody id="futureTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const DAYS = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const MONTHS_BN = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+
+function d(str) { const [d,m,y] = str.split('/'); return new Date(+y,+m-1,+d); }
+function fmt(dateStr) {
+  const dt = d(dateStr);
+  return `${dt.getDate()} ${MONTHS_BN[dt.getMonth()]}, ${dt.getFullYear()} (${DAYS[dt.getDay()]})`;
+}
+function fmtShort(dateStr) {
+  const dt = d(dateStr);
+  return `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}`;
+}
+
+/* ═══════════════════════════════════════════════════════
+   EXAM DATA — all 3 batches
+═══════════════════════════════════════════════════════ */
+const exams = [
+  /* ── SSC 28 (PROGRESSIVE) ── */
+  {date:'02/05/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'গদ্য: প্রত্যুপকার, ফুলের বিবাহ; পদ্য: বন্দনা, কপোতাক্ষ নদ',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'04/05/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১: জীবন পাঠ',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'06/05/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'ব্যাকরণ: পরিচ্ছেদ ১-৪, ৬-৭; নির্মিত অংশ: অনুচ্ছেদ, সারাংশ ও সারমর্ম',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'09/05/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১: ভৌত রাশি ও পরিমাপ; অধ্যায় ২: গতি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'11/05/2026',subject:'English 1st Paper',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'Reading: Seen Passage MCQ & AQ (Unit 01-04); Writing: Dialogue, Completing Story',marks:'Marks: 47',time:'1.5 hrs'},
+  {date:'13/05/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১: বাস্তব সংখ্যা; অধ্যায় ২: সেট ও ফাংশন',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'16/05/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'Grammar: Changing Sentences, Connectors, Punctuation; Writing: Email/Letter, Short Composition',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'18/05/2026',subject:'রসায়ন',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১: রসায়নের ধারণা; অধ্যায় ২: পদার্থের অবস্থা; অধ্যায় ৩: পদার্থের গঠন',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'20/05/2026',subject:'ধর্ম ও নৈতিক শিক্ষা',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'ইসলাম ও নৈতিক শিক্ষা: অধ্যায় ১,২; হিন্দুধর্ম: অধ্যায় ১,২,৩; বৌদ্ধধর্ম: অধ্যায় ১,২,৩; খ্রিস্টধর্ম: অধ্যায় ১,২,৩,৪',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'23/05/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ২: জীবকোষ ও টিস্যু',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'25/05/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১: পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান (১৯৪৭-১৯৭০)',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'03/06/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'উচ্চতর গণিত: অধ্যায় ১ (সেট ও ফাংশন); কৃষি শিক্ষা: অধ্যায় ১ (কৃষি প্রযুক্তি)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'06/06/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৩: বীজগাণিতিক রাশি (৩.১, ৩.২)',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'08/06/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'গদ্য: সুভা, বই পড়া, অভাগীর স্বর্গ; পদ্য: প্রাণ, অবধূ',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'10/06/2026',subject:'English 1st Paper',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'Reading: Seen Passage MCQ & AQ (Unit 05-09); Writing: Dialogue, Completing Story',marks:'Marks: 47',time:'1.5 hrs'},
+  {date:'13/06/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ২: বাংলাদেশের স্বাধীনতা',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'15/06/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'Grammar: Substitution table, Right forms of verbs, Preposition; Writing: Paragraph, Short Composition',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'17/06/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৩: বীজগাণিতিক রাশি (৩.৩ ও ৩.৪)',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'20/06/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৩: বল (জড়তা ও বলের ধারণা — নিউটনের প্রথম গতিসূত্র থেকে সংঘর্ষ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'22/06/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'উচ্চতর গণিত: অধ্যায় ২ (বীজগাণিতিক রাশি); কৃষি শিক্ষা: অধ্যায় ২ (কৃষি উপকরণ, পরিচ্ছেদ ১-৪)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'24/06/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'পরীক্ষা-১',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১: তথ্য ও যোগাযোগ প্রযুক্তি ও আমাদের বাংলাদেশ; অধ্যায় ২: কম্পিউটার রক্ষণাবেক্ষণ ও সাইবার নিরাপত্তা',marks:'MCQ:৪০, সংক্ষিপ্ত:১০',time:'১ ঘণ্টা'},
+  {date:'27/06/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৩: কোষ বিভাজন',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'29/06/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'ব্যাকরণ: পরিচ্ছেদ ৮-১০; নির্মিত অংশ: চিঠিপত্র, সংবাদ প্রতিবেদন',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'01/07/2026',subject:'রসায়ন',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৪: পর্যায় সারণি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'04/07/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৩: বীজগাণিতিক রাশি (৩.৫)',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'06/07/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'উচ্চতর গণিত: অধ্যায় ৪ (জ্যামিতিক অঙ্কন); কৃষি শিক্ষা: অধ্যায় ৩ (কৃষি ও জলবায়ু)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'08/07/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৪: জীবনীশক্তি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'11/07/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৩: বল — বস্তুর গতির উপর বলের প্রভাব (নিউটনের দ্বিতীয় সূত্র থেকে শেষ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'13/07/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'Reading: Seen Passage Gap Fill, Story Questions (Unit 01-06); Writing: Dialogue, Completing Story',marks:'Marks: 45',time:'1.5 hrs'},
+  {date:'15/07/2026',subject:'রসায়ন',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৫: রাসায়নিক বন্ধন',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'18/07/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'Grammar: Gap filling with clues, Tag Questions, Preposition; Writing: Email/Letter, Short Composition',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'20/07/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১৭: পরিসংখ্যান',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'22/07/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'ব্যাকরণ: পরিচ্ছেদ ১১-১৩; নির্মিত অংশ: চিঠিপত্র, সংবাদ প্রতিবেদন',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'25/07/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৩: সৌরজগৎ ও ভূমণ্ডল; অধ্যায় ৪: বাংলাদেশের ভূপ্রকৃতি ও জলবায়ু',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'27/07/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৩',batch:'SSC 28',batchKey:'ssc28',syllabus:'গদ্য: নিরীহ বাঙালি, পলিসাহিত্য; পদ্য: জীবন বিনিময়, উমর ফারুক, ঝর্নার গান',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'29/07/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৪: কাজ, ক্ষমতা ও শক্তি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'01/08/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৬',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৪: সূচক ও লগারিদম',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'03/08/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৫: বাংলাদেশের নদ-নদী ও প্রাকৃতিক সম্পদ',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'05/08/2026',subject:'রসায়ন',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৬: মোলের ধারণা ও রাসায়নিক গণনা',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'08/08/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'উচ্চতর গণিত: অধ্যায় ৩ (জ্যামিতি ৩.১,৩.২); কৃষি শিক্ষা: অধ্যায় ২ (কৃষি উপকরণ, পরিচ্ছেদ ৫-৮)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'10/08/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'Reading: Rearranging, Poem Questions (Unit 01 L3, Unit 11 L1-5); Writing: Dialogue, Completing Story',marks:'Marks: 48',time:'1.5 hrs'},
+  {date:'12/08/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৭: গ্যাসীয় বিনিময়; অধ্যায় ৫: খাদ্য, পুষ্টি ও পরিপাক (পুষ্টির অভাবজনিত রোগ থেকে পুষ্টির উপাদানে শক্তি পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'15/08/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'উচ্চতর গণিত: অধ্যায় ১৪ (সম্ভাবনা); কৃষি শিক্ষা: অধ্যায় ৪ (কৃষিজ উৎপাদন, পরিচ্ছেদ ৬-৭)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'17/08/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'ব্যাকরণ: পরিচ্ছেদ ১৪-১৯; নির্মিত অংশ: ভাব-সম্প্রসারণ',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'19/08/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'গদ্য: আম-আঁটির ভেঁপু; পদ্য: সেইদিন এই মাঠ',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'22/08/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৭',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৫: এক চলকবিশিষ্ট সমীকরণ',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'24/08/2026',subject:'রসায়ন',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৭: রাসায়নিক বিক্রিয়া',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'26/08/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৫: পদার্থের অবস্থা ও চাপ',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'29/08/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৬: প্রোগ্রামিংয়ের মাধ্যমে সমস্যার সমাধান',marks:'MCQ:৪০, সংক্ষিপ্ত:১০',time:'১ ঘণ্টা'},
+  {date:'31/08/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-৬',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৫: খাদ্য, পুষ্টি ও পরিপাক (BMR ও BMI থেকে শেষ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'02/09/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৪',batch:'SSC 28',batchKey:'ssc28',syllabus:'Grammar: Right forms of verbs, Suffixes & Prefixes, Punctuation; Writing: Paragraph, Short Composition',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'05/09/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'Reading: Matching, Unseen Passage (Info Transfer, Summary); Writing: Dialogue, Completing Story',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'07/09/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৬',batch:'SSC 28',batchKey:'ssc28',syllabus:'উচ্চতর গণিত: অধ্যায় ৬ (অসমতা); কৃষি শিক্ষা: অধ্যায় ৪ (কৃষিজ উৎপাদন, পরিচ্ছেদ ১-২)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'09/09/2026',subject:'রসায়ন',exam:'পরীক্ষা-৬',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৮: রসায়ন ও শক্তি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'12/09/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-৬',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১০: স্থির বিদ্যুৎ',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'14/09/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৬: রাষ্ট্র, নাগরিকতা ও আইন; অধ্যায় ৭: বাংলাদেশ সরকারের বিভিন্ন অঙ্গ ও প্রশাসন ব্যবস্থা',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'16/09/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৮',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১৫: ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'19/09/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৭',batch:'SSC 28',batchKey:'ssc28',syllabus:'উচ্চতর গণিত: অধ্যায় ১২ (সমতলীয় ভেক্টর); কৃষি শিক্ষা: অধ্যায় ৪ (কৃষিজ উৎপাদন, পরিচ্ছেদ ৩-৫)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'21/09/2026',subject:'ধর্ম ও নৈতিক শিক্ষা',exam:'পরীক্ষা-২',batch:'SSC 28',batchKey:'ssc28',syllabus:'ইসলাম: অধ্যায় ৩; হিন্দুধর্ম: অধ্যায় ৪,৫; বৌদ্ধধর্ম: অধ্যায় ৪,৫; খ্রিস্টধর্ম: অধ্যায় ৫,৬,৭,৮',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'23/09/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-৭',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৬: জীবে পরিবহণ',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'26/09/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'ব্যাকরণ: পরিচ্ছেদ ২০-২৪; নির্মিত অংশ: অনুবাদ, প্রবন্ধ',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'28/09/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-৬',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৮: বাংলাদেশের গণতন্ত্র ও নির্বাচন ব্যবস্থা',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'30/09/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-৭',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ১১: চল বিদ্যুৎ',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'03/10/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'উপন্যাস: ১৯৭১',marks:'MCQ:৩০, বর্ণনামূলক:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'05/10/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৫',batch:'SSC 28',batchKey:'ssc28',syllabus:'Grammar: Changing Sentences, Suffixes & Prefixes, Connectors; Writing: Email/Letter, Short Composition',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'07/10/2026',subject:'রসায়ন',exam:'পরীক্ষা-৭',batch:'SSC 28',batchKey:'ssc28',syllabus:'অধ্যায় ৯: এসিড-ক্ষারক সমতা',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+
+  /* ── SSC 27 (PRIME) ── */
+  {date:'03/05/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'গদ্য: প্রত্যুপকার, ফুলের বিবাহ, নিরীহ বাঙালি; পদ্য: বন্দনা, কপোতাক্ষ নদ, অবধূ',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'05/05/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১: ভৌত রাশি ও পরিমাপ; অধ্যায় ২: গতি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'07/05/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'ব্যাকরণ: পরিচ্ছেদ ১-৭; নির্মিত অংশ: অনুচ্ছেদ',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'10/05/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১: পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান (১৯৪৭-১৯৭০); অধ্যায় ২: বাংলাদেশের স্বাধীনতা',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'12/05/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১: বাস্তব সংখ্যা; অধ্যায় ২: সেট ও ফাংশন; অধ্যায় ৩: বীজগাণিতিক রাশি',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'14/05/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১: তথ্য ও যোগাযোগ প্রযুক্তি ও আমাদের বাংলাদেশ; অধ্যায় ২: কম্পিউটার রক্ষণাবেক্ষণ ও সাইবার নিরাপত্তা',marks:'MCQ:৪০, সংক্ষিপ্ত:১০',time:'১ ঘণ্টা'},
+  {date:'17/05/2026',subject:'ধর্ম ও নৈতিক শিক্ষা',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'ইসলাম: অধ্যায় ১,২; হিন্দুধর্ম: অধ্যায় ১,২,৩,৪; বৌদ্ধধর্ম: অধ্যায় ১,২,৩,৪; খ্রিস্টধর্ম: অধ্যায় ১,২,৩,৪,৫,৬',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'19/05/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'গদ্য: সুভা, বই পড়া, অভাগীর স্বর্গ; পদ্য: প্রাণ, রানার, ঝর্নার গান',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'21/05/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১: জীবন পাঠ; অধ্যায় ২: জীবকোষ ও টিস্যু',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'24/05/2026',subject:'রসায়ন',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১: রসায়নের ধারণা; অধ্যায় ২: পদার্থের অবস্থা; অধ্যায় ৩: পদার্থের গঠন',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'26/05/2026',subject:'English 1st Paper',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'Reading: Seen Passage MCQ & AQ (Unit 01-09); Writing: Completing Story, Dialogue',marks:'Marks: 47',time:'1.5 hrs'},
+  {date:'04/06/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৩: ইন্টারনেট ও ওয়েব পরিচিতি; অধ্যায় ৪: আমার লেখালেখি ও হিসাব',marks:'MCQ:৪০, সংক্ষিপ্ত:১০',time:'১ ঘণ্টা'},
+  {date:'07/06/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'Grammar: Substitution table, Right forms of verbs, Connectors; Writing: Paragraph, Short Composition',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'09/06/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-১',batch:'SSC 27',batchKey:'ssc27',syllabus:'উচ্চতর গণিত: অধ্যায় ১ (সেট ও ফাংশন), অধ্যায় ২ (বীজগাণিতিক রাশি); কৃষি শিক্ষা: অধ্যায় ১ (কৃষি প্রযুক্তি)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'11/06/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৩: বল; অধ্যায় ৪: কাজ, ক্ষমতা ও শক্তি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'14/06/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'ব্যাকরণ: পরিচ্ছেদ ৮-১৫; নির্মিত অংশ: চিঠিপত্র, সংবাদ প্রতিবেদন',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'16/06/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৩: সৌরজগৎ ও ভূমণ্ডল; অধ্যায় ৪: বাংলাদেশের ভূপ্রকৃতি ও জলবায়ু',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'18/06/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৪: সূচক ও লগারিদম; অধ্যায় ৫: এক চলকবিশিষ্ট সমীকরণ',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'21/06/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'Grammar: Gap filling with clues, Punctuation; Writing: Email/Letter, Short Composition',marks:'Marks: 45',time:'1.5 hrs'},
+  {date:'23/06/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'গদ্য: পলিসাহিত্য, একুশের গল্প, উপেক্ষিত শক্তির উদ্বোধন; পদ্য: জীবন বিনিময়, উমর ফারুক, আমার দেশ',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'25/06/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৩: কোষ বিভাজন; অধ্যায় ৪: জীবনীশক্তি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'28/06/2026',subject:'রসায়ন',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৪: পর্যায় সারণি; অধ্যায় ৫: রাসায়নিক বন্ধন',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'30/06/2026',subject:'English 1st Paper',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'Reading: Rearranging, Poem Questions (Unit 01 L3, Unit 11 L1-5, Unit 12 L2); Writing: Completing Story, Dialogue',marks:'Marks: 48',time:'1.5 hrs'},
+  {date:'02/07/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৫: মাল্টিমিডিয়া ও গ্রাফিক্স; অধ্যায় ৬: প্রোগ্রামিংয়ের মাধ্যমে সমস্যার সমাধান',marks:'MCQ:৪০, সংক্ষিপ্ত:১০',time:'১ ঘণ্টা'},
+  {date:'05/07/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'উচ্চতর গণিত: অধ্যায় ৩ (জ্যামিতি), অধ্যায় ৪ (জ্যামিতিক অঙ্কন); কৃষি শিক্ষা: অধ্যায় ২ (কৃষি উপকরণ)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'07/07/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৬: রেখা, কোণ ও ত্রিভুজ; অধ্যায় ৭: ব্যবহারিক জ্যামিতি',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'09/07/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'গদ্য: আম-আঁটির ভেঁপু, মানুষ মুহম্মদ (স.), নিমগাছ; পদ্য: সেইদিন এই মাঠ, যাব আমি তোমার দেশে, "তোমাকে পাওয়ার জন্য, হে স্বাধীনতা"',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'12/07/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৫: পদার্থের অবস্থা ও চাপ; অধ্যায় ৬: বস্তুর ওপর তাপের প্রভাব',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'14/07/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'ব্যাকরণ: পরিচ্ছেদ ১৬-২২; নির্মিত অংশ: সারাংশ ও সারমর্ম',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'16/07/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৫: বাংলাদেশের নদ-নদী ও প্রাকৃতিক সম্পদ; অধ্যায় ৬: রাষ্ট্র, নাগরিকতা ও আইন',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'19/07/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৮: বৃত্ত; অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'21/07/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'উচ্চতর গণিত: অধ্যায় ৬ (অসমতা), অধ্যায় ৭ (অসীম ধারা); কৃষি শিক্ষা: অধ্যায় ৩ (কৃষি ও জলবায়ু)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'23/07/2026',subject:'ধর্ম ও নৈতিক শিক্ষা',exam:'পরীক্ষা-২',batch:'SSC 27',batchKey:'ssc27',syllabus:'ইসলাম: অধ্যায় ৩; হিন্দুধর্ম: অধ্যায় ৫,৬; বৌদ্ধধর্ম: অধ্যায় ৫,৬; খ্রিস্টধর্ম: অধ্যায় ৭,৮,৯',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'26/07/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৫: খাদ্য, পুষ্টি ও পরিপাক; অধ্যায় ৬: জীবে পরিবহণ',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'28/07/2026',subject:'রসায়ন',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৬: মোলের ধারণা ও রাসায়নিক গণনা; অধ্যায় ৭: রাসায়নিক বিক্রিয়া',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'30/07/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৭: বাংলাদেশ সরকারের বিভিন্ন অঙ্গ ও প্রশাসন ব্যবস্থা; অধ্যায় ৮: বাংলাদেশের গণতন্ত্র ও নির্বাচন ব্যবস্থা',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'02/08/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'Reading: Seen Passage MCQ & AQ (Unit 10,12-16); Writing: Completing Story, Dialogue',marks:'Marks: 47',time:'1.5 hrs'},
+  {date:'04/08/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১০: দূরত্ব ও উচ্চতা; অধ্যায় ১১: বীজগাণিতিক অনুপাত ও সমানুপাত',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'06/08/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'Grammar: Changing Sentences, Tag Questions, Preposition; Writing: Paragraph, Short Composition',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'09/08/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'উচ্চতর গণিত: অধ্যায় ৮ (ত্রিকোণমিতি), অধ্যায় ৯ (সূচকীয় ও লগারিদমিক ফাংশন); কৃষি শিক্ষা: অধ্যায় ৪ (কৃষিজ উৎপাদন)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'11/08/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'গদ্য: প্রবাস বন্ধু, মমতাদি, আমাদের সংস্কৃতি; পদ্য: আমি কোনো আগন্তুক নই, বৃষ্টি, বোশেখ',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'13/08/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৭: গ্যাসীয় বিনিময়; অধ্যায় ৮: রেচন প্রক্রিয়া; অধ্যায় ১২: জীবের বংশগতি ও জৈব অভিব্যক্তি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'16/08/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'ব্যাকরণ: পরিচ্ছেদ ২৩-৩৪; নির্মিত অংশ: ভাব-সম্প্রসারণ, অনুবাদ',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'18/08/2026',subject:'রসায়ন',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৮: রসায়ন ও শক্তি; অধ্যায় ৯: এসিড-ক্ষারক সমতা',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'20/08/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৬',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১২: দুই চলকবিশিষ্ট সরল সহসমীকরণ; অধ্যায় ১৪: অনুপাত, সদৃশতা ও প্রতিসমতা',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'23/08/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'Grammar: Right forms of verbs, Connectors; Writing: Email/Letter, Short Composition',marks:'Marks: 45',time:'1.5 hrs'},
+  {date:'25/08/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৬',batch:'SSC 27',batchKey:'ssc27',syllabus:'উপন্যাস: ১৯৭১; নাটক: বহিপীর',marks:'MCQ:৩০, বর্ণনামূলক:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'27/08/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৭: তরঙ্গ ও শব্দ; অধ্যায় ৮: আলোর প্রতিফলন; অধ্যায় ৯: আলোর প্রতিসরণ',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'30/08/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৯-১২: জাতিসংঘ ও বাংলাদেশ; জাতীয় সম্পদ ও অর্থনৈতিক ব্যবস্থা',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'01/09/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৪',batch:'SSC 27',batchKey:'ssc27',syllabus:'Reading: Seen Passage Gap Fill, Story Questions (Unit 01-16); Writing: Completing Story, Dialogue',marks:'Marks: 45',time:'1.5 hrs'},
+  {date:'03/09/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৭',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১৩: সসীম ধারা; অধ্যায় ১৫: ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'06/09/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'Grammar: Changing Sentences, Tag Questions, Suffixes & Prefixes, Preposition; Writing: Paragraph, Email/Letter',marks:'Marks: 45',time:'1.5 hrs'},
+  {date:'08/09/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'উচ্চতর গণিত: অধ্যায় ১১ (স্থানাংক জ্যামিতি), অধ্যায় ১২ (সমতলীয় ভেক্টর); কৃষি শিক্ষা: অধ্যায় ৫ (বনায়ন)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'10/09/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১০: সমন্বয়; অধ্যায় ১১: জীবের প্রজনন',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'13/09/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'ব্যাকরণ: পরিচ্ছেদ ৩৫-৪৩; নির্মিত অংশ: প্রবন্ধ',marks:'MCQ:৩০, রচনামূলক:৪০',time:'১.৫ ঘণ্টা'},
+  {date:'15/09/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'Reading: Matching, Unseen Passage (Info Transfer, Summary); Writing: Completing Story, Dialogue',marks:'Marks: 35',time:'1.5 hrs'},
+  {date:'17/09/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১০: স্থির বিদ্যুৎ; অধ্যায় ১২: বিদ্যুতের চৌম্বক ক্রিয়া',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'20/09/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৬',batch:'SSC 27',batchKey:'ssc27',syllabus:'উচ্চতর গণিত: অধ্যায় ৫ (সমীকরণ), অধ্যায় ১০ (দ্বিপদী বিস্তৃতি); কৃষি শিক্ষা: অধ্যায় ৬ (কৃষি সমবায়)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'22/09/2026',subject:'ধর্ম ও নৈতিক শিক্ষা',exam:'পরীক্ষা-৩',batch:'SSC 27',batchKey:'ssc27',syllabus:'ইসলাম: অধ্যায় ৪,৫; হিন্দুধর্ম: অধ্যায় ৭,৮,৯; বৌদ্ধধর্ম: অধ্যায় ৭,৮,৯; খ্রিস্টধর্ম: অধ্যায় ১০-১৫',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'24/09/2026',subject:'রসায়ন',exam:'পরীক্ষা-৫',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১১: খনিজ সম্পদ: জীবাশ্ম',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'27/09/2026',subject:'সাধারণ গণিত',exam:'পরীক্ষা-৮',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১৬: পরিমিতি; অধ্যায় ১৭: পরিসংখ্যান',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'29/09/2026',subject:'বাংলাদেশ ও বিশ্ব পরিচয়',exam:'পরীক্ষা-৬',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১৩-১৫: বাংলাদেশের পরিবার কাঠামো, সামাজিক পরিবর্তন ও সমস্যা',marks:'MCQ:৩০, সৃজনশীল:৩০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'01/10/2026',subject:'পদার্থবিজ্ঞান',exam:'পরীক্ষা-৬',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১১: চল বিদ্যুৎ; অধ্যায় ১৩: তেজস্ক্রিয়তা ও ইলেকট্রনিক্স',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'04/10/2026',subject:'রসায়ন',exam:'পরীক্ষা-৬',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ১০: খনিজ সম্পদ: ধাতু-অধাতু; অধ্যায় ১২: আমাদের জীবনে রসায়ন',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'06/10/2026',subject:'জীববিজ্ঞান',exam:'পরীক্ষা-৬',batch:'SSC 27',batchKey:'ssc27',syllabus:'অধ্যায় ৯: দৃঢ়তা প্রদান ও চলন; অধ্যায় ১৩: জীবের পরিবেশ; অধ্যায় ১৪: জীবপ্রযুক্তি',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+  {date:'08/10/2026',subject:'উচ্চতর গণিত / কৃষি শিক্ষা',exam:'পরীক্ষা-৭',batch:'SSC 27',batchKey:'ssc27',syllabus:'উচ্চতর গণিত: অধ্যায় ১৩ (ঘন জ্যামিতি), অধ্যায় ১৪ (সম্ভাবনা); কৃষি শিক্ষা: অধ্যায় ৭ (পারিবারিক খামার)',marks:'MCQ:২৫, সৃজনশীল:২০, সংক্ষিপ্ত:৪',time:'১.৫ ঘণ্টা'},
+
+  /* ── HSC 27 (PRIME) ── */
+  {date:'02/05/2026',subject:'পদার্থবিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১: ভৌত জগৎ ও পরিমাপ; অধ্যায় ২: ভেক্টর',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'04/05/2026',subject:'উচ্চতর গণিত ১ম পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১: ম্যাট্রিক্স ও নির্ণায়ক; অধ্যায় ২: ভেক্টর',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'06/05/2026',subject:'রসায়ন ১ম পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১: ল্যাবরেটরির নিরাপদ ব্যবহার; অধ্যায় ২: গুণগত রসায়ন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'09/05/2026',subject:'English 1st Paper',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'Reading: MCQ (context meaning), Comprehensive Questions, Close test without clues (Unit 1-3); Writing: Paragraph, Completing Story, Informal Letter/Email',marks:'Marks: 47',time:'1.5 hrs'},
+  {date:'11/05/2026',subject:'জীববিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১: কোষ ও কোষের গঠন; অধ্যায় ২: কোষ বিভাজন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'13/05/2026',subject:'রসায়ন ২য় পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১: পরিবেশ রসায়ন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'16/05/2026',subject:'পদার্থবিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১: তাপগতিবিদ্যা',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'18/05/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'ব্যাকরণ: বাংলা উচ্চারণের নিয়ম, বাংলা বানানের নিয়ম; নির্মিতি: পারিভাষিক শব্দ ও অনুবাদ',marks:'ব্যাকরণ:১৫, নির্মিতি:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'20/05/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'Grammar: Gap filling (Articles, Prepositions), Completing sentences, Use of verbs, Sentence connectors, Pronoun reference; Writing: Formal Letter/Email, Paragraph',marks:'Marks: 48',time:'1.5 hrs'},
+  {date:'23/05/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'গদ্য: বাঙালির নব্য লেখকদিগের প্রতি নিবেদন, অপরিচিতা; পদ্য: ঋতু বর্ণন, বিভীষণের প্রতি মেঘনাদ',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'25/05/2026',subject:'উচ্চতর গণিত ১ম পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৩: সরলরেখা; অধ্যায় ৪: বৃত্ত',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'03/06/2026',subject:'English 1st Paper',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'Reading: MCQ (context meaning), Comprehensive Questions, Rearranging (Unit 4-6); Writing: Appreciating stories/poems, Analysing Maps/Graphs/Charts',marks:'Marks: 43',time:'1.5 hrs'},
+  {date:'06/06/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১: বাস্তব সংখ্যা ও অসমতা; অধ্যায় ২: যোগাশ্রয়ী প্রোগ্রাম; অধ্যায় ৩: জটিল সংখ্যা',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'08/06/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১: প্রাণীর বিভিন্নতা ও শ্রেণীবিন্যাস',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'10/06/2026',subject:'পদার্থবিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ২: স্থির তড়িৎ; অধ্যায় ৩: চল তড়িৎ',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'13/06/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'পরীক্ষা-১',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১: তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত; অধ্যায় ২: কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'15/06/2026',subject:'পদার্থবিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৩: গতিবিদ্যা',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'17/06/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'গদ্য: সাহিত্যে খেলা, বিলাসী, অর্ধাঙ্গী; পদ্য: সোনার তরী, বিদ্রোহী',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'20/06/2026',subject:'জীববিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৩: কোষ রসায়ন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'22/06/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'Reading: Info Transfer/Flow Chart, Summary, Close test without clues (Unit 1-2); Writing: Paragraph, Maps/Graphs/Charts',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'24/06/2026',subject:'রসায়ন ২য় পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ২: জৈব রসায়ন (সমানুতা পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'27/06/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'ব্যাকরণ: বাংলা ভাষার ব্যাকরণিক শব্দশ্রেণি, বাংলা শব্দগঠন (উপসর্গ, প্রত্যয় ও সমাস); নির্মিতি: চিঠি অথবা খুদেবার্তা, পত্রলিখন ও আবেদনপত্র',marks:'ব্যাকরণ:১৫, নির্মিতি:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'29/06/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ২: প্রাণীর পরিচিতি',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'01/07/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'Grammar: Gap filling with clues, Use of modifiers, Changing sentences, Synonyms & Antonyms, Narrative style; Writing: Report Writing, Free Writing',marks:'Marks: 47',time:'1.5 hrs'},
+  {date:'04/07/2026',subject:'পদার্থবিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৪: নিউটনিয়ান বলবিদ্যা',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'06/07/2026',subject:'জীববিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৪: অণুজীব',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'08/07/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'Reading: Info Transfer/Flow Chart, Summary, Close test with clues, Rearranging (Unit 3,4,7-9); Writing: Completing Story, Appreciating stories/poems',marks:'Marks: 50',time:'1.5 hrs'},
+  {date:'11/07/2026',subject:'রসায়ন ২য় পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ২: জৈব রসায়ন (জৈব বিকারক থেকে অ্যালকোহল ও ইথার পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'13/07/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'ব্যাকরণ: বাক্যতত্ত্ব, বাংলা ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ; নির্মিতি: দিনলিপি লিখন ও অভিজ্ঞতা বর্ণনা, ভাষণ রচনা ও প্রতিবেদন রচনা',marks:'ব্যাকরণ:১৫, নির্মিতি:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'15/07/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৩: মানব শারীরতত্ত্ব: পরিপাক ও শোষণ; অধ্যায় ৪: মানব শারীরতত্ত্ব: রক্ত ও সঞ্চালন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'18/07/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৬: কনিক; অধ্যায় ৭: বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'20/07/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'Grammar: Gap filling (Articles, Prepositions), Completing sentences, Use of verbs, Sentence connectors; Writing: Paragraph, Free Writing',marks:'Marks: 49',time:'1.5 hrs'},
+  {date:'22/07/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'গদ্য: যৌবনের গান, জীবন ও বৃক্ষ, গন্তব্য কাবুল, নেকলেস; পদ্য: সুচেতনা, প্রতিদান, তাহারেই পড়ে মনে',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'25/07/2026',subject:'উচ্চতর গণিত ১ম পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৬: ত্রিকোণমিতিক অনুপাত; অধ্যায় ৭: সংযুক্ত ও যৌগিক কোণের ত্রিকোণমিতিক অনুপাত',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'27/07/2026',subject:'রসায়ন ১ম পত্র',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৩: মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন (রাসায়নিক বন্ধন পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'29/07/2026',subject:'জীববিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৫: শৈবাল ও ছত্রাক; অধ্যায় ৬: ব্রায়োফাইটা ও টেরিডোফাইটা; অধ্যায় ৭: নগ্নবীজী ও আবৃতবীজী উদ্ভিদ',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'01/08/2026',subject:'রসায়ন ২য় পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ২: জৈব রসায়ন (অ্যামাইন, অ্যামাইড থেকে শেষ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'03/08/2026',subject:'পদার্থবিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১০: সেমিকন্ডাক্টর ও ইলেকট্রনিক্স; অধ্যায় ১১: জ্যোতির্বিজ্ঞান',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'05/08/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'ব্যাকরণ: বাংলা উচ্চারণের নিয়ম, বাংলা বানানের নিয়ম; নির্মিতি: সারাংশ অথবা সারমর্ম, সারসংক্ষেপ, ভাব-সম্প্রসারণ, সংলাপ রচনা/খুদেগল্প রচনা',marks:'ব্যাকরণ:১৫, নির্মিতি:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'08/08/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'পরীক্ষা-২',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৩: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'10/08/2026',subject:'পদার্থবিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৫: কাজ, শক্তি ও ক্ষমতা',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'12/08/2026',subject:'রসায়ন ১ম পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৩: মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন (অরবিটাল অধিক্রমণ থেকে শেষ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'15/08/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৪: বহুপদী ও বহুপদী সমীকরণ; অধ্যায় ৫: দ্বিপদী বিস্তৃতি',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'17/08/2026',subject:'পদার্থবিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৪: তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব; অধ্যায় ৫: তড়িৎ চৌম্বক আবেশ ও পরিবর্তী প্রবাহ',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'19/08/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৫: মানব শারীরতত্ত্ব: শ্বসন ও শ্বাসক্রিয়া; অধ্যায় ৬: মানব শারীরতত্ত্ব: বর্জ্য ও নিষ্কাশন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'22/08/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'Grammar: Gap filling with clues, Narrative style, Pronoun reference, Use of modifiers, Changing sentences, Punctuation; Writing: Formal Letter/Email, Report Writing',marks:'Marks: 46',time:'1.5 hrs'},
+  {date:'24/08/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'গদ্য: মাসি-পিসি, কপিলদাস মুর্মুর শেষ কাজ, রেইনকোট; পদ্য: পর্ণা, ফেব্রুয়ারি ১৯৬৯, আঠারো বছর বয়স, আমি কিংবদন্তির কথা বলছি',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'26/08/2026',subject:'উচ্চতর গণিত ১ম পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৮: ফাংশন ও ফাংশনের লেখচিত্র; অধ্যায় ৯: অন্তরীকরণ (৯.১-৯.৪ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'29/08/2026',subject:'রসায়ন ১ম পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৪: রাসায়নিক পরিবর্তন (সক্রিয়ণ শক্তি পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'31/08/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'Reading: MCQ (context meaning), Comprehensive Questions, Rearranging (Unit 5,6,10-12); Writing: Paragraph, Informal Letter/Email, Maps/Graphs/Charts',marks:'Marks: 45',time:'1.5 hrs'},
+  {date:'02/09/2026',subject:'রসায়ন ২য় পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৩: পরিমাণগত রসায়ন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'05/09/2026',subject:'পদার্থবিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৬: জ্যামিতিক আলোকবিজ্ঞান; অধ্যায় ৭: ভৌত আলোকবিজ্ঞান',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'07/09/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১০: বিস্তার পরিমাপ ও সম্ভাবনা',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'09/09/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'পরীক্ষা-৩',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৪: ওয়েব ডিজাইন পরিচিতি এবং HTML; অধ্যায় ৬: ডাটাবেজ ম্যানেজমেন্ট সিস্টেম',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'12/09/2026',subject:'পদার্থবিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৬: মহাকর্ষ ও অভিকর্ষ; অধ্যায় ৭: পদার্থের গাঠনিক ধর্ম',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'14/09/2026',subject:'উচ্চতর গণিত ১ম পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৯: অন্তরীকরণ (৯.৫ থেকে শেষ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'16/09/2026',subject:'জীববিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৯: উদ্ভিদ শারীরতত্ত্ব; অধ্যায় ১০: উদ্ভিদ প্রজনন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'19/09/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৮: স্থিতিবিদ্যা',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'21/09/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৭: মানব শারীরতত্ত্ব: চলন ও অঙ্গচালনা; অধ্যায় ৮: মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'23/09/2026',subject:'বাংলা ২য় পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'ব্যাকরণ: বাক্যতত্ত্ব, বাংলা ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ; নির্মিতি: প্রবন্ধ নিবন্ধ লিখন',marks:'ব্যাকরণ:১৫, নির্মিতি:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'26/09/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'পরীক্ষা-৪',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৫: প্রোগ্রামিং ভাষা',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'28/09/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'Grammar: Gap filling (Articles, Prepositions), Completing sentences, Use of verbs, Sentence connectors, Changing sentences; Writing: Paragraph, Report Writing',marks:'Marks: 48',time:'1.5 hrs'},
+  {date:'30/09/2026',subject:'পদার্থবিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৮: পর্যাবৃত্তিক গতি; অধ্যায় ৯: তরঙ্গ; অধ্যায় ১০: আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'03/10/2026',subject:'রসায়ন ১ম পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৪: রাসায়নিক পরিবর্তন (সক্রিয়ণ শক্তি থেকে শেষ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'05/10/2026',subject:'জীববিজ্ঞান ১ম পত্র',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৮: টিস্যু ও টিস্যুতন্ত্র; অধ্যায় ১১: জীবপ্রযুক্তি; অধ্যায় ১২: জীবের পরিবেশ, বিস্তার ও সংরক্ষণ',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'07/10/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৫',batch:'HSC 27',batchKey:'hsc27',syllabus:'উপন্যাস: লালসালু',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'10/10/2026',subject:'উচ্চতর গণিত ১ম পত্র',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১০: যোগজীকরণ (১০.১-১০.৫ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'12/10/2026',subject:'English 1st Paper',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'Reading: Info Transfer/Flow Chart, Summary, Close test with clues (Unit 7-8); Writing: Completing Story, Informal Letter/Email, Appreciating stories/poems',marks:'Marks: 45',time:'1.5 hrs'},
+  {date:'14/10/2026',subject:'রসায়ন ২য় পত্র',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৪: তড়িৎ রসায়ন; অধ্যায় ৫: অর্থনৈতিক রসায়ন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'17/10/2026',subject:'পদার্থবিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৮: আধুনিক পদার্থবিজ্ঞানের সূচনা; অধ্যায় ৯: পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'19/10/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৯: মানব জীবনের ধারাবাহিকতা; অধ্যায় ১০: মানবদেহের প্রতিরক্ষা',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'21/10/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৯: সমতলে বস্তুকণার গতি (৯.১-৯.৩ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'24/10/2026',subject:'বাংলা ১ম পত্র',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'নাটক: সিরাজউদ্দৌলা',marks:'MCQ:৩০, সৃজনশীল:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'26/10/2026',subject:'উচ্চতর গণিত ১ম পত্র',exam:'পরীক্ষা-৭',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১০: যোগজীকরণ (১০.৬ থেকে শেষ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'28/10/2026',subject:'রসায়ন ১ম পত্র',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৫: কর্মমুখী রসায়ন',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'31/10/2026',subject:'English 2nd Paper',exam:'পরীক্ষা-৬',batch:'HSC 27',batchKey:'hsc27',syllabus:'Grammar: Gap filling with clues, Narrative style, Pronoun reference, Use of modifiers, Synonyms & Antonyms, Punctuation; Writing: Formal Letter/Email, Free Writing',marks:'Marks: 52',time:'1.5 hrs'},
+  {date:'02/11/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'পরীক্ষা-৭',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ৯: সমতলে বস্তুকণার গতি (৯.৪ থেকে শেষ পর্যন্ত)',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+  {date:'04/11/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'পরীক্ষা-৭',batch:'HSC 27',batchKey:'hsc27',syllabus:'অধ্যায় ১১: জিনতত্ত্ব ও বিবর্তন; অধ্যায় ১২: প্রাণীর আচরণ',marks:'MCQ:২৫, সৃজনশীল:২০',time:'১.৫ ঘণ্টা'},
+
+  /* ── HSC 26 ── */
+  {date:'22/04/2026',subject:'রসায়ন ২য় পত্র',exam:'MT-23',batch:'HSC 26',batchKey:'hsc26',syllabus:'অধ্যায় ২, ৩, ৪ | Pre-Medical MT-12 / Pre-Engineering MT-11 / Pre-Varsity MT-15: অনুরূপ',marks:'CQ:৩০, MCQ:২৫',time:'১ ঘণ্টা ৫০ মি.'},
+  {date:'25/04/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'MT-24',batch:'HSC 26',batchKey:'hsc26',syllabus:'অধ্যায় ৫, ৬, ৭ | Pre-Engineering MT-12 / Pre-Varsity MT-16: অনুরূপ',marks:'CQ:৩০, MCQ:২৫',time:'১ ঘণ্টা ৫০ মি.'},
+  {date:'27/04/2026',subject:'English 2nd Paper',exam:'MT-25',batch:'HSC 26',batchKey:'hsc26',syllabus:'Grammar: Use of verbs, Changing Sentences, Narrative style, Pronoun Reference, Use of modifiers, Sentence connectors, Synonym & Antonym, Punctuation; Writing: Paragraph, Free writing | Pre-Medical MT-13 / Pre-Varsity MT-17: English-1 (Grammar full) | Pre-Engineering MT-13: English 2nd Paper-2',marks:'Marks: 70',time:'১ ঘণ্টা ৫৫ মি.'},
+  {date:'29/04/2026',subject:'বাংলা ১ম পত্র',exam:'MT-26',batch:'HSC 26',batchKey:'hsc26',syllabus:'উপন্যাস, নাটক',marks:'CQ:৩০, MCQ:৩০',time:'১.৫ ঘণ্টা'},
+  {date:'02/05/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'MT-27',batch:'HSC 26',batchKey:'hsc26',syllabus:'অধ্যায় ৫, ৬, ৭, ১২ | Pre-Medical MT-14 / Pre-Varsity MT-18: অনুরূপ',marks:'CQ:৩০, MCQ:২৫',time:'১ ঘণ্টা ৫০ মি.'},
+  {date:'04/05/2026',subject:'পদার্থবিজ্ঞান ১ম পত্র',exam:'MT-28',batch:'HSC 26',batchKey:'hsc26',syllabus:'অধ্যায় ৮, ৯, ১০ | Pre-Medical MT-15 / Pre-Engineering MT-14 / Pre-Varsity MT-19: অনুরূপ',marks:'CQ:৩০, MCQ:২৫',time:'১ ঘণ্টা ৫০ মি.'},
+  {date:'06/05/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'MT-29',batch:'HSC 26',batchKey:'hsc26',syllabus:'অধ্যায় ৮, ৯, ১০ | Pre-Engineering MT-15 / Pre-Varsity MT-20: অনুরূপ',marks:'CQ:৩০, MCQ:২৫',time:'১ ঘণ্টা ৫০ মি.'},
+  {date:'09/05/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'MT-30',batch:'HSC 26',batchKey:'hsc26',syllabus:'অধ্যায় ৮, ৯, ১০, ১১ | Pre-Medical MT-16 / Pre-Varsity MT-21: অনুরূপ',marks:'CQ:৩০, MCQ:২৫',time:'১ ঘণ্টা ৫০ মি.'},
+  {date:'13/05/2026',subject:'বাংলা ১ম পত্র',exam:'ফাইনাল MT-1',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:৩০, CQ:৭০',time:'৩ ঘণ্টা'},
+  {date:'16/05/2026',subject:'বাংলা ২য় পত্র',exam:'ফাইনাল MT-2',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'ব্যাকরণ:৩০, নির্মিতি:৭০',time:'৩ ঘণ্টা'},
+  {date:'18/05/2026',subject:'English 1st Paper',exam:'ফাইনাল MT-3',batch:'HSC 26',batchKey:'hsc26',syllabus:'Board standard — full syllabus',marks:'Marks: 100',time:'3 hrs'},
+  {date:'20/05/2026',subject:'English 2nd Paper',exam:'ফাইনাল MT-4',batch:'HSC 26',batchKey:'hsc26',syllabus:'Board standard — full syllabus',marks:'Marks: 100',time:'3 hrs'},
+  {date:'23/05/2026',subject:'পদার্থবিজ্ঞান ১ম পত্র',exam:'ফাইনাল MT-5',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:২৫, CQ:৫০',time:'৩.৫ ঘণ্টা'},
+  {date:'03/06/2026',subject:'পদার্থবিজ্ঞান ২য় পত্র',exam:'ফাইনাল MT-6',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:২৫, CQ:৫০',time:'৩.৫ ঘণ্টা'},
+  {date:'06/06/2026',subject:'রসায়ন ১ম পত্র',exam:'ফাইনাল MT-7',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:২৫, CQ:৫০',time:'৩.৫ ঘণ্টা'},
+  {date:'08/06/2026',subject:'রসায়ন ২য় পত্র',exam:'ফাইনাল MT-8',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:২৫, CQ:৫০',time:'৩.৫ ঘণ্টা'},
+  {date:'10/06/2026',subject:'জীববিজ্ঞান ১ম পত্র',exam:'ফাইনাল MT-9',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:২৫, CQ:৫০',time:'৩.৫ ঘণ্টা'},
+  {date:'12/06/2026',subject:'জীববিজ্ঞান ২য় পত্র',exam:'ফাইনাল MT-10',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:২৫, CQ:৫০',time:'৩.৫ ঘণ্টা'},
+  {date:'15/06/2026',subject:'উচ্চতর গণিত ১ম পত্র',exam:'ফাইনাল MT-11',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:২৫, CQ:৫০',time:'৩.৫ ঘণ্টা'},
+  {date:'17/06/2026',subject:'উচ্চতর গণিত ২য় পত্র',exam:'ফাইনাল MT-12',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:২৫, CQ:৫০',time:'৩.৫ ঘণ্টা'},
+  {date:'19/06/2026',subject:'তথ্য ও যোগাযোগ প্রযুক্তি',exam:'ফাইনাল MT-13',batch:'HSC 26',batchKey:'hsc26',syllabus:'বোর্ড অনুরূপ (সম্পূর্ণ সিলেবাস)',marks:'MCQ:২৫, CQ:৫০',time:'২.৫ ঘণ্টা'},
+];
+
+/* Sort */
+exams.sort((a,b) => d(a.date) - d(b.date));
+
+/* Today */
+const now = new Date();
+const todayStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+
+function isToday(dateStr) {
+  return dateStr === todayStr;
+}
+function isPast(dateStr) {
+  return d(dateStr) < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+function isFuture(dateStr) {
+  return d(dateStr) > new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+/* Card builder */
+function buildCard(ex, highlight) {
+  const short = ex.syllabus.length > 90 ? ex.syllabus.slice(0,90)+'…' : ex.syllabus;
+  const needToggle = ex.syllabus.length > 90;
+  const id = 'syl_'+Math.random().toString(36).slice(2);
+  return `
+    <div class="exam-card ${ex.batchKey}" style="${highlight ? 'border-color:rgba(244,63,94,0.3)' : ''}">
+      <div class="card-top">
+        <span class="batch-badge">${ex.batch}</span>
+        <span class="card-date">${fmt(ex.date)}</span>
+      </div>
+      <div class="card-subject">${ex.subject}</div>
+      <div class="card-exam-no">${ex.exam}</div>
+      <div class="card-syllabus" id="${id}"><span class="syl-short">${short}</span>${needToggle ? `<span class="syl-full" style="display:none">${ex.syllabus}</span><br><button class="syllabus-toggle" onclick="toggleSyl('${id}', this)">আরও দেখুন</button>` : ''}</div>
+      <div class="card-meta">
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 5v5l3 3"/></svg>
+          ${ex.time}
+        </span>
+        <span class="meta-chip">${ex.marks}</span>
+      </div>
+    </div>`;
+}
+
+function toggleSyl(id, btn) {
+  const el = document.getElementById(id);
+  const s = el.querySelector('.syl-short');
+  const f = el.querySelector('.syl-full');
+  if (f.style.display === 'none') {
+    s.style.display = 'none'; f.style.display = '';
+    btn.textContent = 'কম দেখুন';
+  } else {
+    s.style.display = ''; f.style.display = 'none';
+    btn.textContent = 'আরও দেখুন';
+  }
+}
+
+/* Table row builder */
+function buildRow(ex) {
+  const dt = d(ex.date);
+  const dayName = DAYS[dt.getDay()];
+  return `<tr>
+    <td class="td-date">${fmtShort(ex.date)}<span class="day-name">${dayName}</span></td>
+    <td class="td-subject">${ex.subject} <small style="color:var(--muted);font-size:11px">${ex.exam}</small></td>
+    <td><span class="batch-badge ${ex.batchKey}">${ex.batch}</span></td>
+    <td class="td-subject" style="font-size:12px;color:#7a7570;max-width:280px;white-space:normal;word-break:break-word">${ex.syllabus}</td>
+    <td class="td-marks">${ex.marks}</td>
+    <td class="td-time">${ex.time}</td>
+  </tr>`;
+}
+
+let currentFilter = 'all';
+let currentSearch = '';
+
+function render() {
+  let filtered = exams.filter(e => {
+    const matchBatch = currentFilter === 'all' || e.batchKey === currentFilter;
+    const q = currentSearch.toLowerCase();
+    const matchSearch = !q || e.subject.toLowerCase().includes(q) || e.batch.toLowerCase().includes(q) || e.syllabus.toLowerCase().includes(q);
+    return matchBatch && matchSearch;
+  });
+
+  const todayExams = filtered.filter(e => isToday(e.date));
+  const futureExams = filtered.filter(e => isFuture(e.date));
+
+  /* Group future exams by date, pick first 5 unique days */
+  const dayMap = {};
+  futureExams.forEach(e => { if (!dayMap[e.date]) dayMap[e.date] = []; dayMap[e.date].push(e); });
+  const upcomingDates = Object.keys(dayMap).sort((a,b) => d(a)-d(b)).slice(0, 5);
+  const upcomingDateSet = new Set(upcomingDates);
+  const restExams = futureExams.filter(e => !upcomingDateSet.has(e.date));
+
+  /* today section */
+  const todayBanner = document.getElementById('todayDateBanner');
+  const todayCards = document.getElementById('todayCards');
+  const todayCount = document.getElementById('todayCount');
+  const todayDate = `${now.getDate()} ${MONTHS_BN[now.getMonth()]}, ${now.getFullYear()} (${DAYS[now.getDay()]})`;
+  todayBanner.textContent = `আজ: ${todayDate}`;
+  todayCount.textContent = todayExams.length;
+  if (todayExams.length === 0) {
+    todayCards.innerHTML = `<div class="no-today"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>আজ কোনো পরীক্ষা নেই।</div>`;
+  } else {
+    todayCards.innerHTML = `<div class="cards-grid">${todayExams.map(e => buildCard(e, true)).join('')}</div>`;
+  }
+
+  /* upcoming — grouped by date */
+  const upDaysCont = document.getElementById('upcomingDays');
+  document.getElementById('upcomingCount').textContent = upcomingDates.length;
+  if (upcomingDates.length === 0) {
+    upDaysCont.innerHTML = `<div class="empty-state"><p>কোনো আসন্ন পরীক্ষা নেই।</p></div>`;
+  } else {
+    upDaysCont.innerHTML = upcomingDates.map(date => {
+      const label = fmt(date);
+      const cards = dayMap[date].map(e => buildCard(e, false)).join('');
+      return `<div class="exam-day-block"><div class="exam-day-label">📅 ${label}</div><div class="cards-grid">${cards}</div></div>`;
+    }).join('');
+  }
+
+  /* future table */
+  const tbody = document.getElementById('futureTable');
+  document.getElementById('futureCount').textContent = restExams.length;
+  if (restExams.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted);">কোনো তথ্য পাওয়া যায়নি।</td></tr>`;
+  } else {
+    tbody.innerHTML = restExams.map(e => buildRow(e)).join('');
+  }
+
+  /* stats */
+  const a = filtered.filter(e=>e.batchKey==='ssc28').length;
+  const b = filtered.filter(e=>e.batchKey==='ssc27').length;
+  const c = filtered.filter(e=>e.batchKey==='hsc27').length;
+  const h26 = filtered.filter(e=>e.batchKey==='hsc26').length;
+  document.getElementById('cnt28').textContent = a;
+  document.getElementById('cnt27').textContent = b;
+  document.getElementById('cntHsc').textContent = c;
+  document.getElementById('cntHsc26').textContent = h26;
+  document.getElementById('totalCnt').textContent = a+b+c+h26;
+}
+
+document.getElementById('batchFilter').addEventListener('change', function() {
+  currentFilter = this.value;
+  render();
+});
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  currentSearch = this.value;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
